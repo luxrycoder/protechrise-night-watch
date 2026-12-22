@@ -140,7 +140,7 @@ describe("the approved brand roles (X-04, approved 14 Nov 2026)", () => {
         if (statSync(full).isDirectory()) walk(full);
         else if (/\.css$/.test(name) && !full.endsWith("tokens.css")) {
           readFileSync(full, "utf-8").split("\n").forEach((line, i) => {
-            if (/(^|[\s;{])color:\s*var\(--color-(primary|brand)-bright\)/.test(line)) offenders.push(`${full.replace(root + "/", "")}:${i + 1}`);
+            if (/(^|[\s;{])color:\s*var\(--color-(primary|brand)-bright\)/.test(line)) offenders.push(`${full.slice(root.length + 1).replaceAll("\\", "/")}:${i + 1}`);
           });
         }
       }
